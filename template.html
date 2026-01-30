@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #f9f6f0;
+            width: 1080px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 70px 90px 70px 90px;
+            min-height: 100vh;
+        }
+
+        /* 标题样式 */
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 80px;
+            line-height: 1.35;
+            letter-spacing: 0.8px;
+        }
+
+        /* 小标题样式 */
+        h2 {
+            font-size: 46px;
+            font-weight: 700;
+            color: #2a2a2a;
+            margin-top: 88px;
+            margin-bottom: 42px;
+            line-height: 1.45;
+        }
+
+        /* 正文段落 */
+        p {
+            font-size: 36px;
+            line-height: 1.75;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 50px;
+            letter-spacing: 0.6px;
+        }
+
+        /* 引用块 */
+        .quote-block {
+            border-left: 8px solid #d0d0d0;
+            padding-left: 42px;
+            margin: 68px 0;
+            font-size: 38px;
+            color: #555;
+            font-style: italic;
+            line-height: 1.65;
+        }
+
+        /* 图片容器 */
+        .image-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 64px 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        /* 元信息栏 */
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 0;
+            margin-bottom: 64px;
+            border-bottom: 2px solid #e8e8e8;
+            font-size: 28px;
+            color: #888;
+        }
+
+        .meta-left {
+            display: flex;
+            gap: 28px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* 页脚 */
+        .footer {
+            margin-top: 100px;
+            padding-top: 64px;
+            border-top: 2px solid #e8e8e8;
+            text-align: center;
+            font-size: 28px;
+            color: #999;
+        }
+
+        .rednote-id {
+            font-weight: 600;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        /* 首页特殊布局 */
+        .cover-page {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cover-quote-mark {
+            position: absolute;
+            top: -20px;
+            left: -30px;
+            font-size: 180px;
+            color: #7B68BE;
+            font-family: Georgia, serif;
+            line-height: 1;
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .cover-image {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 80px 0 60px 0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .cover-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .cover-title {
+            font-size: 72px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 60px;
+            line-height: 1.3;
+            letter-spacing: 1px;
+        }
+
+        .cover-quote-text {
+            font-size: 38px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 60px;
+            text-align: justify;
+            letter-spacing: 0.6px;
+        }
+
+        .cover-source {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 40px;
+            border-top: 2px solid #e8e8e8;
+            margin-top: auto;
+        }
+
+        .cover-source-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cover-source-logo {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .cover-source-right {
+            font-size: 24px;
+            color: #7B68BE;
+            font-weight: 600;
+        }
+
+        /* Highlight 高光标记 */
+        .highlight {
+            background: linear-gradient(transparent 40%, #FFF59D 40%, #FFF59D 90%, transparent 90%);
+            padding: 0 4px;
+        }
+        
+        /* JavaScript辅助函数 */
+    </style>
+    <script>
+        // 处理highlight标记
+        function processHighlights() {
+            document.querySelectorAll('p, .quote-block, .cover-quote-text').forEach(el => {
+                if (el.innerHTML.includes('[[') && el.innerHTML.includes(']]')) {
+                    el.innerHTML = el.innerHTML.replace(/\[\[([^\]]+)\]\]/g, '<span class="highlight">$1</span>');
+                }
+            });
+        }
+        
+        // 页面加载后处理
+        window.addEventListener('DOMContentLoaded', processHighlights);
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- 首页特殊布局 -->
+        {% if content_blocks and content_blocks[0].type in ['image', 'image_keyword'] %}
+        <div class="cover-page">
+            <div class="cover-quote-mark">"</div>
+            
+            <!-- 首页封面图 -->
+            <div class="cover-image content-block" data-block-type="image" data-block-index="0">
+                <img src="{{ content_blocks[0].url }}" alt="{{ content_blocks[0].value }}">
+            </div>
+            
+            <!-- 标题 -->
+            <div class="cover-title">{{ title }}</div>
+            
+            <!-- 引用金句 -->
+            {% if quote %}
+            <div class="cover-quote-text">
+                {{ quote }}
+            </div>
+            {% endif %}
+            
+            <!-- 出处 -->
+            <div class="cover-source">
+                <div class="cover-source-left">
+                    <div class="cover-source-logo">{{ magazine_label|default('生活美学') }}</div>
+                </div>
+                <div class="cover-source-right">@{{ rednote_id }}</div>
+            </div>
+        </div>
+        
+        <!-- 分页标记，便于截图分页 -->
+        <div style="page-break-after: always; height: 0;"></div>
+        
+        {% else %}
+        <!-- 没有首页图片时使用原布局 -->
+        <h1>{{ title }}</h1>
+
+        <div class="meta-info">
+            <div class="meta-left">
+                <div class="meta-item">
+                    <span>📖 {{ word_count }} 字</span>
+                </div>
+                <div class="meta-item">
+                    <span>⏱️ {{ read_time }} 分钟</span>
+                </div>
+            </div>
+        </div>
+
+        {% if quote %}
+        <div class="quote-block">
+            "{{ quote }}"
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <!-- 动态内容块（跳过第一个如果是图片） -->
+        {% for block in content_blocks %}
+            {% if loop.index0 == 0 and block.type in ['image', 'image_keyword'] %}
+                {# 第一张图片已经单独显示了，跳过 #}
+            {% elif block.type == 'text' %}
+                <p class="content-block" data-block-type="text" data-block-index="{{ loop.index0 }}">{{ block.value }}</p>
+            
+            {% elif block.type == 'header' %}
+                <h2 class="content-block" data-block-type="header" data-block-index="{{ loop.index0 }}">{{ block.value }}</h2>
+            
+            {% elif block.type == 'image' or block.type == 'image_keyword' %}
+                <div class="image-wrapper content-block" data-block-type="image" data-block-index="{{ loop.index0 }}">
+                    <img src="{{ block.url }}" alt="{{ block.value }}" loading="lazy">
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p class="rednote-id">@{{ rednote_id }}</p>
+            <p style="margin-top: 10px; font-size: 12px;">本文包含AI工具辅助生成内容</p>
+        </div>
+    </div>
+</body>
+</html>
